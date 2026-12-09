@@ -40,9 +40,43 @@ The script creates a database called `DataDigger`, builds four tables, fills the
 
 The database has four tables. `Orders` links customers to their purchases, and `OrderDetails` links each order to the products inside it.
 
+```mermaid
+erDiagram
+    Customers ||--o{ Orders : places
+    Orders ||--|{ OrderDetails : contains
+    Products ||--o{ OrderDetails : "appears in"
+
+    Customers {
+        INT customer_id PK
+        VARCHAR name
+        VARCHAR email
+        VARCHAR address
+    }
+
+    Orders {
+        INT order_id PK
+        INT customer_id FK
+        DATE order_date
+        DECIMAL total_amount
+    }
+
+    Products {
+        INT product_id PK
+        VARCHAR product_name
+        DECIMAL price
+        INT stock
+    }
+
+    OrderDetails {
+        INT order_detail_id PK
+        INT order_id FK
+        INT product_id FK
+        INT quantity
+        DECIMAL sub_total
+    }
 ```
-Customers 1 ──── * Orders 1 ──── * OrderDetails * ──── 1 Products
-```
+
+**How to read it:** one customer can place many orders, one order contains one or more line items, and one product can appear in many line items.
 
 ### Customers
 
